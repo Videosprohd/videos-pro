@@ -112,7 +112,7 @@
     </div>
 
     <div class="footer-acciones">
-      <a id="link-telegram" class="btn-telegram" href="#" target="_blank" rel="noopener noreferrer">Más videos en Telegram</a>
+      <a id="link-telegram" class="btn-telegram" href="#" rel="noopener noreferrer">Más videos en Telegram</a>
       <button id="btn-copiar" class="btn-copiar" type="button">Copiar enlace</button>
     </div>
   </div>
@@ -120,11 +120,13 @@
   <script src="datos.js"></script>
   <script>
     const params = new URLSearchParams(window.location.search);
-    const claveSeccion = params.get("seccion");
-    const idVideo = params.get("id");
+    const claveSeccion = params.get("seccion") || "";
+    const idVideo = params.get("id") || "";
 
     const seccion = SECCIONES[claveSeccion];
     const video = seccion?.videos?.find((v) => String(v.id) === String(idVideo));
+
+    const storageKey = `anuncio_visto_${claveSeccion}_${idVideo}`;
 
     const tituloEl = document.getElementById("titulo");
     const metaEl = document.getElementById("meta");
@@ -148,7 +150,7 @@
       linkTelegram.style.display = "none";
     }
 
-    // Estados: "inicial" -> "esperando_regreso" -> "contando" -> "listo"
+    // Estados: "inicial" -> "contando" -> "listo"
     let fase = "inicial";
     let timer = null;
 
@@ -188,9 +190,17 @@
           clearInterval(timer);
           fase = "listo";
           playBtn.disabled = false;
-          estadoEl.textContent = "Toca ▶ de nuevo para abrir el video";
+          estadoEl.textContent = "Toca ▶ para ver el video";
         }
       }, 1000);
+    }
+
+    function sincronizarRegreso() {
+      if (!video) return;
+      if (sessionStorage.getItem(storageKey) === "1") {
+        sessionStorage.removeItem(storageKey);
+        iniciarCuentaRegresiva();
+      }
     }
 
     function manejarPlay() {
@@ -199,20 +209,16 @@
       if (fase === "inicial") {
         const anuncio = obtenerAnuncio();
         if (anuncio) {
-          window.open(anuncio, "_blank", "noopener,noreferrer");
+          sessionStorage.setItem(storageKey, "1");
+          window.location.href = anuncio;
+        } else {
+          iniciarCuentaRegresiva();
         }
-        fase = "esperando_regreso";
-        estadoEl.textContent = "Al volver aquí se activará el reproductor...";
-        return;
-      }
-
-      if (fase === "esperando_regreso") {
-        iniciarCuentaRegresiva();
         return;
       }
 
       if (fase === "listo") {
-        window.open(video.videyUrl, "_blank", "noopener,noreferrer");
+        window.location.href = video.videyUrl;
       }
     }
 
@@ -223,10 +229,9 @@
 
     playerEl.addEventListener("click", manejarPlay);
 
+    window.addEventListener("pageshow", sincronizarRegreso);
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && fase === "esperando_regreso") {
-        iniciarCuentaRegresiva();
-      }
+      if (document.visibilityState === "visible") sincronizarRegreso();
     });
 
     btnCopiar.addEventListener("click", async () => {
@@ -242,4 +247,5 @@
   </script>
 </body>
 </html>
+
 
