@@ -6,8 +6,8 @@ const SECCIONES = {
   risa: {
     titulo: "Risa",
     descripcion: "Clips cortos y momentos graciosos",
-    anuncioUrl: "https://anuncio-para-risa.com",
-    telegramUrl: "https://t.me/tu_canal",
+    anuncioUrl: "https://uplcm.com/4/12495331",
+    telegramUrl: "https://t.me/videosprohd",
     videos: [
       {
         id: 1,
@@ -26,8 +26,8 @@ const SECCIONES = {
       }
     ]
   },
-  videos filtrados: {
-    titulo: "Videos Filtrados",
+  juegos: {
+    titulo: "videos filtrados +18",
     descripcion: "los mejores videos filtrados",
     anuncioUrl: "https://uplcm.com/4/12495331",
     videos: [
