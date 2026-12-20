@@ -3,160 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Generador de Links con Anuncio</title>
+  <title>Blog de Videos</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #121212;
-      color: #ffffff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 15px;
-      box-sizing: border-box;
-    }
-    .card {
-      background-color: #1e1e1e;
-      padding: 25px;
-      border-radius: 12px;
-      width: 100%;
-      max-width: 450px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
-    }
-    h2 {
-      margin-top: 0;
-      text-align: center;
-      color: #ff3b3b;
-    }
-    label {
-      display: block;
-      margin-top: 15px;
-      margin-bottom: 5px;
-      font-size: 14px;
-      color: #cccccc;
-    }
-    input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #333;
-      background-color: #2a2a2a;
-      color: #fff;
-      font-size: 14px;
-      box-sizing: border-box;
-    }
-    input:focus {
-      outline: none;
-      border-color: #ff3b3b;
-    }
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 20px;
-      border: none;
-      border-radius: 8px;
-      background-color: #ff3b3b;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #e02e2e;
-    }
-    .resultado-box {
-      display: none;
-      margin-top: 20px;
-      padding-top: 15px;
-      border-top: 1px solid #333;
-    }
-    .btn-copiar {
-      background-color: #0088cc;
-      margin-top: 10px;
-    }
-    .btn-copiar:hover {
-      background-color: #006699;
-    }
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: #f5f5f5; color: #222; }
+    h1 { margin-bottom: 0.25rem; }
+    .sub { color: #555; margin-bottom: 1.2rem; }
+    .aviso { display: none; background: #fff3cd; border: 1px solid #ffe69c; color: #664d03; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card { display: block; background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px; text-decoration: none; color: inherit; transition: border-color 0.2s; }
+    .card:hover { border-color: #0d6efd; }
+    .card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+    .card p { margin: 0 0 8px; color: #555; font-size: 0.92rem; }
+    .badge { font-size: 0.8rem; color: #0d6efd; font-weight: 600; }
   </style>
 </head>
 <body>
+  <h1>Blog de Videos</h1>
+  <p class="sub">Elige una sección para ver el listado disponible.</p>
 
-  <div class="card">
-    <h2>Generador de Video + Ad</h2>
+  <div class="aviso" id="aviso-inicio"></div>
+  <div class="grid" id="contenedor-secciones"></div>
 
-    <label for="vidUrl">Link del Video (ej. ou.gy / videy):</label>
-    <input type="url" id="vidUrl" placeholder="https://ou.gy/..." required>
-
-    <label for="adUrl">Link del Anuncio (ej. salien.com):</label>
-    <input type="url" id="adUrl" placeholder="https://salien.com/..." required>
-
-    <label for="imgUrl">Link de Miniatura / Portada (Opcional):</label>
-    <input type="url" id="imgUrl" placeholder="Dejar vacío para fondo negro por defecto">
-
-    <button onclick="generarEnlace()">Generar Link Listo</button>
-
-    <div class="resultado-box" id="resultadoBox">
-      <label>Tu enlace generado:</label>
-      <input type="text" id="linkFinal" readonly>
-      <button class="btn-copiar" onclick="copiarEnlace()" id="btnCopiar">Copiar Enlace</button>
-    </div>
-  </div>
-
- <script>
-    async function generarEnlace() {
-      const vid = document.getElementById('vidUrl').value.trim();
-      const ad = document.getElementById('adUrl').value.trim();
-      const img = document.getElementById('imgUrl').value.trim();
-
-      if (!vid || !ad) {
-        alert("Mano, mete al menos el link del video y el del anuncio.");
-        return;
-      }
-
-      // Empaquetar los datos en un objeto y convertir a Base64
-      const payload = { vid: vid, ad: ad };
-      if (img) payload.img = img;
-
-      const codigo = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-
-      // Ruta base hacia ver.html
-      const urlBase = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
-      const urlLarga = `${urlBase}ver.html?d=${codigo}`;
-
-      // Mostrar temporalmente que está cargando el link corto
-      document.getElementById('linkFinal').value = "Acortando enlace... un momento...";
-      document.getElementById('resultadoBox').style.display = 'block';
-
-      try {
-        // Usar TinyURL de forma anónima y gratuita por API
-        const respuesta = await fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(urlLarga)}`);
-        const urlCorta = await respuesta.text();
-
-        if (urlCorta.startsWith('http')) {
-          document.getElementById('linkFinal').value = urlCorta;
-        } else {
-          // Si falla el servicio, te muestra el largo como respaldo
-          document.getElementById('linkFinal').value = urlLarga;
-        }
-      } catch (error) {
-        // Si hay problemas de red, usa el largo
-        document.getElementById('linkFinal').value = urlLarga;
-      }
-
-      document.getElementById('btnCopiar').innerText = 'Copiar Enlace';
+  <script src="datos.js"></script>
+  <script>
+    const avisoEl = document.getElementById("aviso-inicio");
+    if (typeof AVISO_INICIO !== "undefined" && AVISO_INICIO.trim() !== "") {
+      avisoEl.textContent = AVISO_INICIO;
+      avisoEl.style.display = "block";
     }
 
-    function copiarEnlace() {
-      const inputLink = document.getElementById('linkFinal');
-      inputLink.select();
-      inputLink.setSelectionRange(0, 99999);
-      navigator.clipboard.writeText(inputLink.value);
-      
-      document.getElementById('btnCopiar').innerText = '¡Copiado al portapapeles!';
-    }
+    const contenedor = document.getElementById("contenedor-secciones");
+
+    Object.entries(SECCIONES).forEach(([clave, seccion]) => {
+      const link = document.createElement("a");
+      link.className = "card";
+      link.href = `seccion.html?nombre=${encodeURIComponent(clave)}`;
+      link.innerHTML = `
+        <h2>${seccion.titulo}</h2>
+        <p>${seccion.descripcion}</p>
+        <span class="badge">${seccion.videos.length} video(s)</span>
+      `;
+      contenedor.appendChild(link);
+    });
   </script>
-
 </body>
 </html>
+
