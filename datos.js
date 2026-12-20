@@ -27,7 +27,7 @@ const SECCIONES = {
     ]
   },
   juegos: {
-    titulo: "Juegos",
+    titulo: "Videos Filtrados",
     descripcion: "Jugadas y clips de partidas",
     anuncioUrl: "https://anuncio-para-juegos.com",
     videos: [
