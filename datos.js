@@ -1,6 +1,6 @@
 const ANUNCIO_POR_DEFECTO = "https://ejemplo-anuncio-general.com";
 const AVISO_INICIO = ""; // Opcional: pon un texto aquí para mostrarlo en index.html
-const TELEGRAM_URL = "https://t.me/tu_canal";
+const TELEGRAM_URL = "https://t.me/videosprohd";
 
 const SECCIONES = {
   risa: {
