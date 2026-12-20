@@ -3,171 +3,243 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reproductor de Video</title>
+  <title>Ver video - Blog de Videos</title>
   <style>
-    body {
-      margin: 0;
-      padding: 20px;
-      background-color: #111111;
-      font-family: Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      box-sizing: border-box;
-    }
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: #f5f5f5; color: #222; }
+    .nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1rem; }
+    .btn-nav { display: inline-block; padding: 8px 14px; background: #222; color: #fff; text-decoration: none; border-radius: 6px; font-size: 0.9rem; }
+    .box { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 18px; }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .meta { color: #666; font-size: 0.9rem; margin-bottom: 14px; }
 
-    .video-container {
+    .player {
       position: relative;
       width: 100%;
-      max-width: 640px;
       aspect-ratio: 16 / 9;
-      background-color: #000000;
+      background: #0d1117;
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
     }
-
-    /* Imagen de vista previa/miniatura */
-    .video-thumbnail {
+    .player img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-      opacity: 0.8;
+      opacity: 0.45;
     }
-
-    /* Botón de Play centrado */
-    .play-button {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 65px;
-      height: 65px;
-      background-color: rgba(255, 0, 0, 0.85);
+    .play-btn {
+      position: relative;
+      z-index: 2;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
+      border: none;
+      background: rgba(13, 110, 253, 0.95);
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      pointer-events: none;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-      z-index: 2;
-    }
-
-    .play-button::after {
-      content: '';
-      display: block;
-      width: 0;
-      height: 0;
-      border-style: solid;
-      border-width: 12px 0 12px 20px;
-      border-color: transparent transparent transparent #ffffff;
-      margin-left: 4px;
-    }
-
-    .video-container:hover .play-button {
-      transform: translate(-50%, -50%) scale(1.1);
-      background-color: rgba(255, 0, 0, 1);
-    }
-
-    /* Capa del Anuncio (Primer clic) */
-    .overlay-link {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 10;
-      background: transparent;
       cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
     }
+    .player:hover .play-btn { transform: scale(1.06); background: #0b5ed7; }
+    .play-btn:disabled { opacity: 0.7; cursor: wait; transform: none; }
 
-    /* Enlace final al video de Videy */
-    .video-link {
+    .estado {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 5;
-      text-decoration: none;
-      display: block;
-    }
-
-    /* Botón de Telegram */
-    .telegram-btn-container {
+      z-index: 2;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      color: #fff;
+      font-size: 0.88rem;
       text-align: center;
-      margin-top: 15px;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 6px 10px;
+      border-radius: 6px;
     }
 
-    .telegram-btn {
+    .footer-acciones {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .btn-telegram {
       display: inline-block;
-      background-color: #0088cc;
-      color: #ffffff;
-      padding: 12px 24px;
-      font-size: 16px;
-      font-weight: bold;
+      padding: 9px 14px;
+      background: #0088cc;
+      color: #fff;
       text-decoration: none;
-      border-radius: 25px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-      transition: background-color 0.3s ease, transform 0.2s ease;
+      border-radius: 6px;
+      font-weight: 600;
     }
-
-    .telegram-btn:hover {
-      background-color: #006699;
-      transform: translateY(-2px);
+    .btn-copiar {
+      padding: 9px 14px;
+      border: 1px solid #ccc;
+      background: #fff;
+      color: #222;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-
-  <div class="video-container">
-    <!-- CAPA 1: ANUNCIO -->
-    <a href="#" target="_blank" class="overlay-link" id="adOverlay"></a>
-
-    <!-- CAPA 2: ENLACE AL VIDEO -->
-    <a href="#" target="_blank" class="video-link" id="videoLink">
-      <img src="https://via.placeholder.com/640x360/000000/FFFFFF?text=Haz+clic+para+reproducir" alt="Thumbnail" class="video-thumbnail" id="thumbImg">
-      <div class="play-button"></div>
-    </a>
+  <div class="nav">
+    <a href="index.html" class="btn-nav">← Ir al inicio</a>
+    <a id="btn-seccion" href="index.html" class="btn-nav" style="background:#555;">Volver a la sección</a>
   </div>
 
-  <!-- BOTÓN DE TELEGRAM -->
-  <div class="telegram-btn-container">
-    <a href="https://t.me/videosprohd" target="_blank" class="telegram-btn">
-      Más videos en Telegram
-    </a>
+  <div class="box">
+    <h1 id="titulo">Cargando...</h1>
+    <div class="meta" id="meta"></div>
+
+    <div class="player" id="player" role="button" tabindex="0" aria-label="Reproducir video">
+      <img id="thumb" alt="" style="display:none;">
+      <button class="play-btn" id="play-btn" type="button" aria-label="Play">▶</button>
+      <div class="estado" id="estado">Toca ▶ para reproducir</div>
+    </div>
+
+    <div class="footer-acciones">
+      <a id="link-telegram" class="btn-telegram" href="#" target="_blank" rel="noopener noreferrer">Más videos en Telegram</a>
+      <button id="btn-copiar" class="btn-copiar" type="button">Copiar enlace</button>
+    </div>
   </div>
 
+  <script src="datos.js"></script>
   <script>
-    // 1. Leer los parámetros ocultos de la URL (?d=...)
     const params = new URLSearchParams(window.location.search);
-    const dataCodificada = params.get('d');
+    const claveSeccion = params.get("seccion");
+    const idVideo = params.get("id");
 
-    const adOverlay = document.getElementById('adOverlay');
-    const videoLink = document.getElementById('videoLink');
-    const thumbImg = document.getElementById('thumbImg');
+    const seccion = SECCIONES[claveSeccion];
+    const video = seccion?.videos?.find((v) => String(v.id) === String(idVideo));
 
-    if (dataCodificada) {
-      try {
-        // Decodificar Base64 y convertir de nuevo a objeto JSON
-        const datos = JSON.parse(decodeURIComponent(escape(atob(dataCodificada))));
-        
-        if (datos.ad) adOverlay.href = datos.ad;
-        if (datos.vid) videoLink.href = datos.vid;
-        if (datos.img) thumbImg.src = datos.img; // Por si opcionalmente pones portada
-      } catch (e) {
-        console.error("Enlace inválido o corrupto");
+    const tituloEl = document.getElementById("titulo");
+    const metaEl = document.getElementById("meta");
+    const playerEl = document.getElementById("player");
+    const playBtn = document.getElementById("play-btn");
+    const thumbEl = document.getElementById("thumb");
+    const estadoEl = document.getElementById("estado");
+    const btnSeccion = document.getElementById("btn-seccion");
+    const linkTelegram = document.getElementById("link-telegram");
+    const btnCopiar = document.getElementById("btn-copiar");
+
+    if (claveSeccion && seccion) {
+      btnSeccion.href = `seccion.html?nombre=${encodeURIComponent(claveSeccion)}`;
+      btnSeccion.textContent = `Volver a ${seccion.titulo}`;
+    }
+
+    const telegramFinal = seccion?.telegramUrl || (typeof TELEGRAM_URL !== "undefined" ? TELEGRAM_URL : "");
+    if (telegramFinal) {
+      linkTelegram.href = telegramFinal;
+    } else {
+      linkTelegram.style.display = "none";
+    }
+
+    // Estados: "inicial" -> "esperando_regreso" -> "contando" -> "listo"
+    let fase = "inicial";
+    let timer = null;
+
+    if (!seccion || !video) {
+      tituloEl.textContent = "Video no encontrado";
+      estadoEl.textContent = "El enlace no es válido o el video fue retirado.";
+      playBtn.disabled = true;
+    } else {
+      document.title = `${video.titulo} - Blog de Videos`;
+      tituloEl.textContent = video.titulo;
+      metaEl.textContent = `Sección: ${seccion.titulo} · Subido: ${video.fecha}`;
+
+      if (video.miniatura) {
+        thumbEl.src = video.miniatura;
+        thumbEl.style.display = "block";
       }
     }
 
-    // 2. Tu lógica exacta del primer clic para ocultar la capa del anuncio
-    adOverlay.addEventListener('click', function() {
-      adOverlay.style.display = "none";
+    function obtenerAnuncio() {
+      const anuncioDefault = typeof ANUNCIO_POR_DEFECTO !== "undefined" ? ANUNCIO_POR_DEFECTO : "";
+      return video?.anuncioUrl || seccion?.anuncioUrl || anuncioDefault;
+    }
+
+    function iniciarCuentaRegresiva() {
+      if (fase === "contando" || fase === "listo") return;
+      fase = "contando";
+      let restantes = 5;
+      playBtn.disabled = true;
+      estadoEl.textContent = `Preparando video... ${restantes}s`;
+
+      clearInterval(timer);
+      timer = setInterval(() => {
+        restantes -= 1;
+        if (restantes > 0) {
+          estadoEl.textContent = `Preparando video... ${restantes}s`;
+        } else {
+          clearInterval(timer);
+          fase = "listo";
+          playBtn.disabled = false;
+          estadoEl.textContent = "Toca ▶ de nuevo para abrir el video";
+        }
+      }, 1000);
+    }
+
+    function manejarPlay() {
+      if (!video) return;
+
+      if (fase === "inicial") {
+        const anuncio = obtenerAnuncio();
+        if (anuncio) {
+          window.open(anuncio, "_blank", "noopener,noreferrer");
+        }
+        fase = "esperando_regreso";
+        estadoEl.textContent = "Al volver aquí se activará el reproductor...";
+        return;
+      }
+
+      if (fase === "esperando_regreso") {
+        iniciarCuentaRegresiva();
+        return;
+      }
+
+      if (fase === "listo") {
+        window.open(video.videyUrl, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    playBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      manejarPlay();
+    });
+
+    playerEl.addEventListener("click", manejarPlay);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && fase === "esperando_regreso") {
+        iniciarCuentaRegresiva();
+      }
+    });
+
+    btnCopiar.addEventListener("click", async () => {
+      const urlActual = window.location.href;
+      try {
+        await navigator.clipboard.writeText(urlActual);
+        btnCopiar.textContent = "¡Copiado!";
+      } catch {
+        prompt("Copia este enlace:", urlActual);
+      }
+      setTimeout(() => { btnCopiar.textContent = "Copiar enlace"; }, 1800);
     });
   </script>
-
 </body>
 </html>
+
