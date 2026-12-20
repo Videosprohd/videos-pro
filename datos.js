@@ -30,6 +30,7 @@ const SECCIONES = {
     titulo: "Videos Filtrados",
     descripcion: "los mejores videos filtrados",
     anuncioUrl: "https://uplcm.com/4/12495331",
+    telegramUrl: "https://t.me/tu_canal",
     videos: [
       {
         id: 1,
