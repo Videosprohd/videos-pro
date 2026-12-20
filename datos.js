@@ -37,6 +37,13 @@ const SECCIONES = {
         fecha: "2026-12-18",
         miniatura: "",
         videyUrl: "https://qu.ax/p4DaJ"
+      },
+    {
+        id: 2,
+        titulo: "todo sea por el dinero",
+        fecha: "2026-12-18",
+        miniatura: "",
+        videyUrl: "https://qu.ax/cfGa9"
       }
     ]
   }
