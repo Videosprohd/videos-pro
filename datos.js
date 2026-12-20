@@ -28,15 +28,15 @@ const SECCIONES = {
   },
   juegos: {
     titulo: "Videos Filtrados",
-    descripcion: "Jugadas y clips de partidas",
-    anuncioUrl: "https://anuncio-para-juegos.com",
+    descripcion: "los mejores videos filtrados",
+    anuncioUrl: "https://uplcm.com/4/12495331",
     videos: [
       {
         id: 1,
-        titulo: "Clutch final",
+        titulo: "que tus sueños se hagan realidad",
         fecha: "2026-12-18",
         miniatura: "",
-        videyUrl: "https://videy.co/v?id=EJEMPLO3"
+        videyUrl: "https://qu.ax/p4DaJ"
       }
     ]
   }
