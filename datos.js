@@ -26,7 +26,7 @@ const SECCIONES = {
       }
     ]
   },
-  juegos: {
+  videos filtrados: {
     titulo: "Videos Filtrados",
     descripcion: "los mejores videos filtrados",
     anuncioUrl: "https://uplcm.com/4/12495331",
