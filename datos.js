@@ -11,26 +11,26 @@ const SECCIONES = {
     videos: [
       {
         id: 1,
-        titulo: "Compilado de caídas",
-        fecha: "2026-12-19",
-        miniatura: "", // opcional: URL JPG/PNG
-        videyUrl: "https://videy.co/v?id=EJEMPLO1"
+        titulo: "Anna Arango recibe semen en sus tetas después de rica follada",
+        fecha: "2026-12-26",
+        miniatura: "https://qu.ax/x/VfoFJ.jpg", // opcional: URL JPG/PNG
+        videyUrl: "https://qu.ax/Zm7es"
       },
       {
         id: 2,
-        titulo: "Broma inesperada",
-        fecha: "2026-12-15",
-        miniatura: "",
-        anuncioUrl: "https://anuncio-solo-este-video.com",
-        videyUrl: "https://videy.co/v?id=EJEMPLO2"
+        titulo: "Casero con mi novia",
+        fecha: "2026-12-26",
+        miniatura: "https://qu.ax/x/aCcm1.jpg",
+        anuncioUrl: "https://uplcm.com/4/12495331",
+        videyUrl: "https://qu.ax/W1V3l"
       },
 {
-        id: 2,
-        titulo: "Broma inesperada",
-        fecha: "2026-12-15",
-        miniatura: "",
-        anuncioUrl: "https://anuncio-solo-este-video.com",
-        videyUrl: "https://videy.co/v?id=EJEMPLO2"
+        id: 3,
+        titulo: "Flaca sorprendida masturbandose y me pide que la folle anal",
+        fecha: "2026-12-26",
+        miniatura: "https://qu.ax/7XV01.jpg",
+        anuncioUrl: "https://uplcm.com/4/12495331",
+        videyUrl: "https://qu.ax/rTJWi"
       }
     ]
   },
@@ -73,6 +73,18 @@ const SECCIONES = {
         fecha: "2026-12-25",
         miniatura: "",
         videyUrl: "https://qu.ax/DjFdQ"
+      }, {
+        id: 6,
+        titulo: "chica llega al orgasmo y hace una fuente",
+        fecha: "2026-12-25",
+        miniatura: "",
+        videyUrl: "https://qu.ax/rHuAR"
+      },{
+        id: 7,
+        titulo: "hombre dotado la hace venir",
+        fecha: "2026-12-26",
+        miniatura: "",
+        videyUrl: "https://qu.ax/9tykM"
       }, {
         id: 6,
         titulo: "chica llega al orgasmo y hace una fuente",
